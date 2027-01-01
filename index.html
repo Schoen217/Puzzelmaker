@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zweedse puzzel maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Zweedse puzzel maker</h1>
+    <span id="storeBadge" class="badge">…</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="make" role="tab">Puzzel maken</button>
+    <button type="button" class="tab" data-tab="words" role="tab">Woordenbank <span id="wordCountBadge" class="count"></span></button>
+  </nav>
+
+  <main>
+    <!-- ================= PUZZEL MAKEN ================= -->
+    <section id="tab-make" class="panel">
+      <div class="card controls">
+        <label>Titel
+          <input id="titleInput" type="text" value="Zweedse puzzel" maxlength="60">
+        </label>
+        <label>Formaat
+          <select id="sizeSelect">
+            <option value="9x12">Klein (9 × 12)</option>
+            <option value="12x15" selected>Middel (12 × 15)</option>
+            <option value="13x18">Groot (13 × 18)</option>
+            <option value="15x21">Extra groot (15 × 21)</option>
+          </select>
+        </label>
+        <button id="genBtn" type="button" class="primary">Nieuwe puzzel genereren</button>
+      </div>
+      <p id="genStatus" class="status" aria-live="polite"></p>
+
+      <div id="puzzleArea" hidden>
+        <div class="toolbar">
+          <button id="checkBtn" type="button">Controleer</button>
+          <button id="hintBtn" type="button">Hint (huidig vak)</button>
+          <button id="clearBtn" type="button">Wis invoer</button>
+          <button id="solBtn" type="button">Toon oplossing</button>
+          <span class="spacer"></span>
+          <label class="inline"><input id="printSol" type="checkbox" checked> oplossing op 2e pagina</label>
+          <button id="printBtn" type="button" class="primary">Print</button>
+        </div>
+        <div id="clueBar" class="cluebar" aria-live="polite">Kies een vakje om te beginnen.</div>
+        <div id="gridWrap" class="gridwrap">
+          <div id="gridHost"></div>
+          <input id="kbd" class="kbd" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Typ hier je letters">
+        </div>
+        <p id="playMsg" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ================= WOORDENBANK ================= -->
+    <section id="tab-words" class="panel" hidden>
+      <div class="card">
+        <h2>Woorden toevoegen met Excel</h2>
+        <p class="hint">Upload een <strong>.xlsx</strong> met kolommen <strong>Vraag</strong> en <strong>Antwoord</strong> (eerste werkblad). Elke upload wordt <strong>toegevoegd</strong> aan de bestaande woordenbank; dubbele regels worden overgeslagen.</p>
+        <div class="row">
+          <input id="fileInput" type="file" accept=".xlsx" multiple>
+          <button id="tplBtn" type="button">Download Excel-sjabloon</button>
+          <button id="exportBtn" type="button">Exporteer alle woorden (Excel)</button>
+        </div>
+        <div id="importReport" class="report" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>Uploads</h2>
+        <div id="sourceList" class="sources"></div>
+      </div>
+
+      <div class="card">
+        <h2>Alle woorden</h2>
+        <div class="row">
+          <input id="searchInput" type="search" placeholder="Zoek op antwoord of vraag…">
+          <span id="wordStats" class="hint"></span>
+        </div>
+        <div class="tablewrap">
+          <table id="wordTable">
+            <thead><tr><th>Antwoord</th><th>Vraag</th><th>Bron</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button id="moreBtn" type="button" hidden>Toon meer</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="printRoot"></div>
+
+  <script src="config.js"></script>
+  <script src="jszip.min.js"></script>
+  <script src="generator.js"></script>
+  <script src="importer.js"></script>
+  <script src="xlsx-mini.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
