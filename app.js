@@ -296,12 +296,6 @@
     render();
   }
 
-  function onHint() {
-    var p = state.puzzle, s = state.sel; if (!p || !s) return;
-    state.user[s.i] = p.cells[s.i].ch; state.bad[s.i] = false;
-    render(); checkWin();
-  }
-
   function onClear() {
     var p = state.puzzle; if (!p) return;
     state.user = new Array(p.cells.length).fill('');
@@ -347,7 +341,6 @@
       if (l.length === 1) typeLetter(l);
     });
     $('checkBtn').addEventListener('click', onCheck);
-    $('hintBtn').addEventListener('click', onHint);
     $('clearBtn').addEventListener('click', onClear);
     $('solBtn').addEventListener('click', onToggleSolution);
     $('printBtn').addEventListener('click', onPrint);
