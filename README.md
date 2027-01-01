@@ -26,7 +26,7 @@ Dubbele vraag/antwoord-paren worden overgeslagen. Houd vragen kort (ca. 25 teken
 1. Code in GitHub zetten
 2. Netlify koppelen aan de GitHub-repo (de app werkt dan al in lokale modus)
 3. Supabase-project + `supabase-schema.sql` uitvoeren
-4. `config.js` invullen met je Supabase-URL en key
+4. `config.js` invullen met je Supabase-URL en key 
 
 ## Goed om te weten
 
